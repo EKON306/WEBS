@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Big Bao Express</title>
+<meta name="claude:search" content="Website for Big Bao Express, a street-food bao shop. Shows stores in Bengaluru, Delhi, Ranchi, Vizag, Goa and Kolkata, and the menu of seven filled baos, such as Tandoori Bao and Korean Bulldog, and lets visitors call or message on WhatsApp to order. Bold red and gold look with a large steamed bun illustration.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#FC002B; --red-deep:#a30019; --gold:#FCF703; --blue:#00B2FC; --bun:#fff6e6; --ink:#2a0a0f;
+  --menu-bg:#fff6e6; --menu-text:#2a0a0f; --menu-line:#e4cdb0; --muted:#6b4a4f;
+  color-scheme: light dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--menu-bg:#1d0b0e;--menu-text:#fff1dc;--menu-line:#4a2229;--muted:#c9a9a6}
+}
+:root[data-theme="dark"]{--menu-bg:#1d0b0e;--menu-text:#fff1dc;--menu-line:#4a2229;--muted:#c9a9a6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--menu-bg);color:var(--menu-text);font-family:"Nunito",system-ui,sans-serif;line-height:1.55}
+.hero{background:var(--red);color:var(--bun);padding:56px 24px 72px;overflow:hidden}
+.wrap{max-width:1000px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+h1{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(3rem,10vw,6.5rem);line-height:.95;margin:0 0 20px;letter-spacing:.01em}
+.hero p{font-size:1.2rem;max-width:30ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1.05rem}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.line{border:2px solid var(--bun);color:var(--bun)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bao{width:100%;max-width:360px;justify-self:center;animation:steam 4s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.bao{animation:none}}
+.menu{padding:64px 24px}
+h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3.2rem);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--menu-line)}
+li:last-child{border-bottom:1px solid var(--menu-line)}
+li b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:1.5rem}
+li span{color:var(--muted);text-align:right;max-width:34ch}
+.about{padding-bottom:16px}
+.lead{font-size:1.2rem;max-width:60ch;margin:0}
+.stores{padding-top:0}
+.cities{display:flex;flex-wrap:wrap;gap:12px}
+.cities li{display:block;padding:12px 22px;border:0;border-radius:999px;background:var(--red);color:var(--bun);font-family:"Lilita One",Impact,sans-serif;font-size:1.3rem}
+.cities li:last-child{border:0}
+.order{background:var(--blue);color:var(--ink);padding:56px 24px;text-align:center}
+.order h2{margin-bottom:12px}
+.order .num{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(2rem,8vw,3.5rem);display:block;margin:8px 0 24px;color:var(--ink);text-decoration:none}
+.order .btn.dark{background:var(--gold);color:var(--ink)}
+.order .btn.outline{border:2px solid var(--ink);color:var(--ink)}
+.order .btns{justify-content:center}
+footer{background:var(--red-deep);color:var(--bun);text-align:center;padding:20px 24px calc(20px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+@media(max-width:700px){
+  .hero .wrap{grid-template-columns:1fr}
+  .bao{max-width:240px;order:-1}
+  li{flex-direction:column;gap:4px}
+  li span{text-align:left}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Big Bao Express</h1>
+      <p>Soft steamed baos, packed with big flavour.</p>
+      <div class="btns">
+        <a class="btn gold" href="tel:+919742415760">Call to order</a>
+        <a class="btn line" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <svg class="bao" viewBox="0 0 300 260" role="img" aria-label="A steamed bao bun">
+      <path d="M95 40c-12-14 12-20 0-34M150 36c-12-14 12-20 0-34M205 40c-12-14 12-20 0-34" fill="none" stroke="#fff6e6" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="150" cy="238" rx="130" ry="14" fill="#00B2FC"/>
+      <path d="M20 170c0-80 60-112 130-112s130 32 130 112c0 40-40 62-130 62S20 210 20 170z" fill="#fff6e6"/>
+      <path d="M150 62c-8 30-10 60-6 92M150 62c8 30 10 60 6 92M150 62c-30 20-52 52-60 88M150 62c30 20 52 52 60 88" fill="none" stroke="#e4cdb0" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="150" cy="62" r="8" fill="#FCF703"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="menu about" id="about">
+    <div class="wrap">
+      <h2>What is a bao?</h2>
+      <p class="lead">A bao is a soft, fluffy steamed bun with a tasty filling inside. Think of it as a warm, pillowy pocket, a bit like a burger, but the bun is light and pillowy instead of toasted. It started in China, and today you can fill it with anything from spicy chicken to Korean chilli sauce. Easy to hold, easy to eat, and full of flavour.</p>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <h2>Our baos</h2>
+      <p class="sub">Seven fillings. Call us to place your order.</p>
+      <ul>
+        <li><b>Tandoori Bao</b><span>Smoky, spiced tandoori filling</span></li>
+        <li><b>Chicken Dynamite</b><span>Crispy chicken in a creamy, spicy sauce</span></li>
+        <li><b>Dragon’s Gold</b><span>Golden, crunchy and full of flavour</span></li>
+        <li><b>Gochujang Bao</b><span>Sweet and spicy Korean chilli glaze</span></li>
+        <li><b>Korean Bulldog</b><span>Our bold Korean-style bao</span></li>
+        <li><b>Perryoza</b><span>Peri-peri heat in a soft bun</span></li>
+        <li><b>Dynamite Bao</b><span>Spicy, creamy and a little bit wild</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="menu stores" id="stores">
+    <div class="wrap">
+      <h2>Find a store</h2>
+      <p class="sub">Big Bao Express is in six cities.</p>
+      <ul class="cities">
+        <li>Bengaluru</li><li>Delhi</li><li>Ranchi</li><li>Vizag</li><li>Goa</li><li>Kolkata</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <h2>Hungry? Order now.</h2>
+      <a class="num" href="tel:+919742415760">97424 15760</a>
+      <div class="btns">
+        <a class="btn dark" href="tel:+919742415760">Call us</a>
+        <a class="btn outline" href="https://wa.me/919742415760">Message on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© Big Bao Express</footer>
+</body>
+</html>
