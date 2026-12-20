@@ -1,137 +1,163 @@
-<!DOCTYPE html>
+src = Path("/mnt/data/PUSSY.webp")
+img = Image.open(src).convert("RGB")
+
+# Crop the circular logo area from the uploaded screenshot, excluding phone UI.
+logo = img.crop((115, 555, 605, 1045))
+buf = io.BytesIO()
+logo.save(buf, format="WEBP", quality=92)
+logo_b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Big Bao Express</title>
-<meta name="claude:search" content="Website for Big Bao Express, a street-food bao shop. Shows stores in Bengaluru, Delhi, Ranchi, Vizag, Goa and Kolkata, and the menu of seven filled baos, such as Tandoori Bao and Korean Bulldog, and lets visitors call or message on WhatsApp to order. Bold red and gold look with a large steamed bun illustration.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FCF703">
+<title>BIG BAO EXPRESS — Big flavour. Bold bao.</title>
 <style>
 :root{
-  --red:#FC002B; --red-deep:#a30019; --gold:#FCF703; --blue:#00B2FC; --bun:#fff6e6; --ink:#2a0a0f;
-  --menu-bg:#fff6e6; --menu-text:#2a0a0f; --menu-line:#e4cdb0; --muted:#6b4a4f;
-  color-scheme: light dark;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --yellow:#FCF703; --blue:#00B2FC; --red:#FC002B;
+  --ink:#101014; --paper:#fffef4; --muted:#6c6b65;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--menu-bg:#1d0b0e;--menu-text:#fff1dc;--menu-line:#4a2229;--muted:#c9a9a6}
-}
-:root[data-theme="dark"]{--menu-bg:#1d0b0e;--menu-text:#fff1dc;--menu-line:#4a2229;--muted:#c9a9a6}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--menu-bg);color:var(--menu-text);font-family:"Nunito",system-ui,sans-serif;line-height:1.55}
-.hero{background:var(--red);color:var(--bun);padding:56px 24px 72px;overflow:hidden}
-.wrap{max-width:1000px;margin:0 auto}
-.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
-h1{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(3rem,10vw,6.5rem);line-height:.95;margin:0 0 20px;letter-spacing:.01em}
-.hero p{font-size:1.2rem;max-width:30ch;margin:0 0 28px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1.05rem}
-.btn.gold{background:var(--gold);color:var(--ink)}
-.btn.line{border:2px solid var(--bun);color:var(--bun)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.bao{width:100%;max-width:360px;justify-self:center;animation:steam 4s ease-in-out infinite}
-@keyframes steam{50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.bao{animation:none}}
-.menu{padding:64px 24px}
-h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3.2rem);margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 32px}
-ul{list-style:none;margin:0;padding:0}
-li{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--menu-line)}
-li:last-child{border-bottom:1px solid var(--menu-line)}
-li b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;font-size:1.5rem}
-li span{color:var(--muted);text-align:right;max-width:34ch}
-.about{padding-bottom:16px}
-.lead{font-size:1.2rem;max-width:60ch;margin:0}
-.stores{padding-top:0}
-.cities{display:flex;flex-wrap:wrap;gap:12px}
-.cities li{display:block;padding:12px 22px;border:0;border-radius:999px;background:var(--red);color:var(--bun);font-family:"Lilita One",Impact,sans-serif;font-size:1.3rem}
-.cities li:last-child{border:0}
-.order{background:var(--blue);color:var(--ink);padding:56px 24px;text-align:center}
-.order h2{margin-bottom:12px}
-.order .num{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(2rem,8vw,3.5rem);display:block;margin:8px 0 24px;color:var(--ink);text-decoration:none}
-.order .btn.dark{background:var(--gold);color:var(--ink)}
-.order .btn.outline{border:2px solid var(--ink);color:var(--ink)}
-.order .btns{justify-content:center}
-footer{background:var(--red-deep);color:var(--bun);text-align:center;padding:20px 24px calc(20px + env(safe-area-inset-bottom,0px));font-size:.9rem}
-@media(max-width:700px){
-  .hero .wrap{grid-template-columns:1fr}
-  .bao{max-width:240px;order:-1}
-  li{flex-direction:column;gap:4px}
-  li span{text-align:left}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(255,254,244,.94);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+.nav{max-width:1180px;margin:auto;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:-1px;font-size:1.12rem}
+.brand img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid var(--ink)}
+nav{display:flex;gap:28px;font-weight:800;font-size:.9rem;text-transform:uppercase}
+nav a:hover{color:var(--red)}
+.menu-toggle{display:none;background:var(--yellow);border:2px solid var(--ink);padding:9px 12px;font-weight:900}
+.hero{min-height:650px;background:var(--yellow);position:relative;overflow:hidden;display:grid;align-items:center}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--blue);right:-100px;top:60px;border:3px solid var(--ink)}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--red);right:26%;bottom:-130px;border:3px solid var(--ink)}
+.hero-inner{max-width:1180px;width:90%;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;position:relative;z-index:1;padding:70px 0}
+.eyebrow{font-weight:1000;text-transform:uppercase;letter-spacing:3px;font-size:.78rem}
+h1{font-size:clamp(4rem,9vw,8.2rem);line-height:.82;letter-spacing:-.09em;margin:22px 0;text-transform:uppercase;font-weight:1000}
+h1 span{color:var(--red);display:block;text-shadow:4px 4px 0 var(--ink)}
+.hero p{font-size:1.15rem;line-height:1.6;max-width:440px;font-weight:600}
+.cta{display:inline-block;margin-top:18px;padding:16px 23px;background:var(--ink);color:white;border:2px solid var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:1px;transition:.2s}
+.cta:hover{background:var(--red);transform:translateY(-3px)}
+.hero-logo{width:min(100%,390px);justify-self:center;border-radius:50%;border:5px solid var(--ink);box-shadow:13px 13px 0 var(--red);transform:rotate(3deg)}
+.ticker{background:var(--ink);color:var(--yellow);padding:15px 0;overflow:hidden;white-space:nowrap;font-weight:1000;letter-spacing:3px;text-transform:uppercase}
+.ticker span{display:inline-block;animation:scroll 24s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:95px 5%}
+.section-wrap{max-width:1180px;margin:auto}
+.section-kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:3px;font-weight:1000;color:var(--red)}
+h2{font-size:clamp(2.8rem,6vw,5.3rem);line-height:.9;letter-spacing:-.07em;text-transform:uppercase;margin:14px 0 22px}
+.intro{max-width:650px;color:var(--muted);font-size:1.08rem;line-height:1.7}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-stamp{background:var(--blue);border:3px solid var(--ink);padding:45px;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:12px 12px 0 var(--ink);transform:rotate(-2deg)}
+.about-stamp strong{font-size:clamp(2.5rem,5vw,4.8rem);line-height:.9;letter-spacing:-.08em;text-transform:uppercase}
+#menu{background:#f3f1e5}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}
+.menu-note{font-weight:800;background:var(--yellow);border:2px solid var(--ink);padding:12px 16px;max-width:220px;transform:rotate(2deg)}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dish{background:var(--paper);border:2px solid var(--ink);padding:22px;min-height:175px;position:relative;transition:.2s}
+.dish:hover{transform:translateY(-6px);box-shadow:7px 7px 0 var(--blue)}
+.dish-number{font-size:.75rem;color:var(--red);font-weight:1000;letter-spacing:2px}
+.dish h3{font-size:1.35rem;line-height:1.05;text-transform:uppercase;letter-spacing:-1px;margin:25px 0 0}
+.dish:after{content:"";position:absolute;right:16px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.contact{background:var(--red);color:white}
+.contact h2{max-width:800px}
+.contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+.contact-link{display:inline-block;background:var(--yellow);color:var(--ink);padding:17px 22px;border:2px solid var(--ink);font-weight:1000;font-size:1.05rem;transition:.2s}
+.contact-link:hover{background:var(--blue);transform:translateY(-3px)}
+.contact-small{font-weight:700;opacity:.9;margin-top:22px}
+footer{background:var(--ink);color:white;padding:25px 5%}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.85rem;font-weight:700}
+@media(max-width:850px){
+ .hero-inner{grid-template-columns:1fr;text-align:center;padding:65px 0}
+ .hero p{margin:0 auto}.hero-logo{width:min(70%,310px);grid-row:1}
+ .hero:before{width:360px;height:360px;right:-160px;top:170px}
+ .about{grid-template-columns:1fr;gap:35px}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .nav{padding:11px 5%}nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--paper);padding:22px 5%;border-bottom:2px solid var(--ink);flex-direction:column;gap:18px}
+ nav.open{display:flex}.menu-toggle{display:block}
+ .brand{font-size:.98rem}.brand img{width:40px;height:40px}
+ .hero{min-height:620px}.hero-inner{gap:25px}
+ h1{font-size:clamp(3.6rem,17vw,5.5rem)}
+ section{padding:70px 6%}
+ .menu-head{display:block}.menu-note{margin-top:20px}
+ .menu-grid{gap:10px}.dish{padding:16px;min-height:150px}.dish h3{font-size:1.12rem}
+ .about-stamp{min-height:230px;padding:25px}
+ .contact-link{width:100%;text-align:center}
 }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Big Bao Express</h1>
-      <p>Soft steamed baos, packed with big flavour.</p>
-      <div class="btns">
-        <a class="btn gold" href="tel:+919742415760">Call to order</a>
-        <a class="btn line" href="#menu">See the menu</a>
-      </div>
-    </div>
-    <svg class="bao" viewBox="0 0 300 260" role="img" aria-label="A steamed bao bun">
-      <path d="M95 40c-12-14 12-20 0-34M150 36c-12-14 12-20 0-34M205 40c-12-14 12-20 0-34" fill="none" stroke="#fff6e6" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
-      <ellipse cx="150" cy="238" rx="130" ry="14" fill="#00B2FC"/>
-      <path d="M20 170c0-80 60-112 130-112s130 32 130 112c0 40-40 62-130 62S20 210 20 170z" fill="#fff6e6"/>
-      <path d="M150 62c-8 30-10 60-6 92M150 62c8 30 10 60 6 92M150 62c-30 20-52 52-60 88M150 62c30 20 52 52 60 88" fill="none" stroke="#e4cdb0" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="150" cy="62" r="8" fill="#FCF703"/>
-    </svg>
+<header>
+  <div class="nav">
+    <a class="brand" href="#home"><img src="data:image/webp;base64,LOGO_DATA" alt="BigBao Express logo"><span>BIGBAO EXPRESS</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('nav').classList.toggle('open')">MENU ☰</button>
+    <nav>
+      <a href="#home">Home</a><a href="#about">Our story</a><a href="#menu">Menu</a><a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
-
 <main>
-  <section class="menu about" id="about">
-    <div class="wrap">
-      <h2>What is a bao?</h2>
-      <p class="lead">A bao is a soft, fluffy steamed bun with a tasty filling inside. Think of it as a warm, pillowy pocket, a bit like a burger, but the bun is light and pillowy instead of toasted. It started in China, and today you can fill it with anything from spicy chicken to Korean chilli sauce. Easy to hold, easy to eat, and full of flavour.</p>
-    </div>
-  </section>
-
-  <section class="menu" id="menu">
-    <div class="wrap">
-      <h2>Our baos</h2>
-      <p class="sub">Seven fillings. Call us to place your order.</p>
-      <ul>
-        <li><b>Tandoori Bao</b><span>Smoky, spiced tandoori filling</span></li>
-        <li><b>Chicken Dynamite</b><span>Crispy chicken in a creamy, spicy sauce</span></li>
-        <li><b>Dragon’s Gold</b><span>Golden, crunchy and full of flavour</span></li>
-        <li><b>Gochujang Bao</b><span>Sweet and spicy Korean chilli glaze</span></li>
-        <li><b>Korean Bulldog</b><span>Our bold Korean-style bao</span></li>
-        <li><b>Perryoza</b><span>Peri-peri heat in a soft bun</span></li>
-        <li><b>Dynamite Bao</b><span>Spicy, creamy and a little bit wild</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="menu stores" id="stores">
-    <div class="wrap">
-      <h2>Find a store</h2>
-      <p class="sub">Big Bao Express is in six cities.</p>
-      <ul class="cities">
-        <li>Bengaluru</li><li>Delhi</li><li>Ranchi</li><li>Vizag</li><li>Goa</li><li>Kolkata</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="order" id="order">
-    <div class="wrap">
-      <h2>Hungry? Order now.</h2>
-      <a class="num" href="tel:+919742415760">97424 15760</a>
-      <div class="btns">
-        <a class="btn dark" href="tel:+919742415760">Call us</a>
-        <a class="btn outline" href="https://wa.me/919742415760">Message on WhatsApp</a>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Fresh energy. Big flavour.</div>
+        <h1>BAO<br><span>DOWN.</span></h1>
+        <p>Soft, flavour-packed bao with a bold personality. Meet your next favourite bite at BigBao Express.</p>
+        <a class="cta" href="#menu">Explore the menu ↘</a>
       </div>
+      <img class="hero-logo" src="data:image/webp;base64,LOGO_DATA" alt="BigBao Express brand logo">
+    </div>
+  </section>
+  <div class="ticker"><span>BIG FLAVOUR • SOFT BAO • BIG FLAVOUR • SOFT BAO • BIG FLAVOUR • SOFT BAO • BIG FLAVOUR • SOFT BAO • </span></div>
+  <section id="about">
+    <div class="section-wrap about">
+      <div>
+        <div class="section-kicker">A little about us</div>
+        <h2>Not your<br>usual bite.</h2>
+        <p class="intro">BigBao Express is all about bringing exciting bao flavours to the table. Bold combinations, fun energy and a menu made for curious food lovers. Come hungry. Leave happy.</p>
+      </div>
+      <div class="about-stamp"><strong>GOOD<br>VIBES.<br>GREAT BAO.</strong></div>
+    </div>
+  </section>
+  <section id="menu">
+    <div class="section-wrap">
+      <div class="menu-head">
+        <div><div class="section-kicker">The good stuff</div><h2>Meet the menu.</h2><p class="intro">Pick your mood. Find your bao.</p></div>
+        <div class="menu-note">8 bold picks.<br>One happy appetite.</div>
+      </div>
+      <div class="menu-grid">
+        <article class="dish"><div class="dish-number">01 / THE LINE-UP</div><h3>Dayum Bao</h3></article>
+        <article class="dish"><div class="dish-number">02 / THE LINE-UP</div><h3>Korean Bull Dog</h3></article>
+        <article class="dish"><div class="dish-number">03 / THE LINE-UP</div><h3>Dragon Gold</h3></article>
+        <article class="dish"><div class="dish-number">04 / THE LINE-UP</div><h3>Gochujung Bao</h3></article>
+        <article class="dish"><div class="dish-number">05 / THE LINE-UP</div><h3>Dynamite Bao</h3></article>
+        <article class="dish"><div class="dish-number">06 / THE LINE-UP</div><h3>Perroyaza Bao</h3></article>
+        <article class="dish"><div class="dish-number">07 / THE LINE-UP</div><h3>Tandoori Bao</h3></article>
+        <article class="dish"><div class="dish-number">08 / THE LINE-UP</div><h3>Prawn Bao</h3></article>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="section-wrap">
+      <div class="section-kicker" style="color:var(--yellow)">Let's talk bao</div>
+      <h2>Craving a bao?<br>Get in touch.</h2>
+      <p class="intro" style="color:white">For enquiries and orders, reach BigBao Express on the number below.</p>
+      <div class="contact-row">
+        <a class="contact-link" href="tel:8349070751">☎ Call 8349070751</a>
+        <a class="contact-link" href="https://wa.me/918349070751" target="_blank" rel="noopener">WhatsApp us ↗</a>
+      </div>
+      <div class="contact-small">BIGBAO EXPRESS — Big flavour. Bold bao.</div>
     </div>
   </section>
 </main>
-
-<footer>© Big Bao Express</footer>
+<footer><div class="footer-inner"><span>© 2026 BIGBAO EXPRESS</span><span>Made for bao lovers.</span></div></footer>
 </body>
-</html>
+</html>'''.replace("LOGO_DATA", logo_b64)
+
+out = Path("/mnt/data/bigbao_express_website.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created: {out} ({out.stat().st_size:,} bytes)")
